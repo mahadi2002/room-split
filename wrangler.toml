@@ -1,0 +1,10 @@
+name = "room-split"
+compatibility_date = "2026-11-20"
+pages_build_output_dir = "dist"
+
+# Internal demo: local D1 only (amendment 1). No Cloudflare resources are created.
+[[d1_databases]]
+binding = "DB"
+database_name = "room-split"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"

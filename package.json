@@ -1,0 +1,63 @@
+{
+  "name": "room-split",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "description": "Split shared costs with roommates: a small phone web app on Cloudflare Pages and D1, in English and Bangla.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mahadi2002/room-split.git"
+  },
+  "homepage": "https://github.com/mahadi2002/room-split#readme",
+  "bugs": {
+    "url": "https://github.com/mahadi2002/room-split/issues"
+  },
+  "scripts": {
+    "build": "tsc -b && vite build",
+    "dev": "npm run build && wrangler pages dev dist --port 8060 --ip 127.0.0.1",
+    "db:migrate": "wrangler d1 migrations apply DB --local",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:api": "vitest run --project api",
+    "test:live": "vitest run --project live",
+    "test:ui": "vitest run --project ui",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@cloudflare/vitest-plugin": "1.9.2",
+    "@cloudflare/workers-types": "5.20261125.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.1",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.13",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "eslint": "10.15.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "jsdom": "31.0.1",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.3.8",
+    "vitest": "5.1.2",
+    "wrangler": "4.168.0"
+  },
+  "allowScripts": {
+    "workerd@1.20260815.1": true,
+    "workerd@1.20261123.1": true,
+    "esbuild@0.28.1": true,
+    "esbuild@0.28.2": true
+  }
+}

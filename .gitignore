@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+*.log
+test-results/
+playwright-report/
+
+# graphify knowledge-graph cache (generated)
+graphify-out/
