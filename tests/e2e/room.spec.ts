@@ -71,7 +71,9 @@ test("a room of four: add, balance, settle, delete and undo", async ({ page }) =
     await expect(page.getByRole("heading", { name: "Who owes what" })).toBeVisible();
   }
 
-  for (const p of PEOPLE) expect(await balanceOf(page, p), p).toBe(BALANCES[p]);
+  // After a save the page shows the previous numbers until its refetch lands, so poll.
+  for (const p of PEOPLE)
+    await expect.poll(() => balanceOf(page, p), { message: p }).toBe(BALANCES[p]);
   await page.screenshot({ path: "docs/screenshots/balances-360.png" });
 
   // Record the biggest suggested transfer: Nayeem pays Tanim ৳732.
@@ -84,7 +86,7 @@ test("a room of four: add, balance, settle, delete and undo", async ({ page }) =
   await dialog.getByRole("button", { name: "Record payment" }).click();
   await expect(dialog).toBeHidden();
   await expect.poll(() => balanceOf(page, "Nayeem")).toBe("৳0");
-  expect(await balanceOf(page, "Tanim")).toBe("+৳36");
+  await expect.poll(() => balanceOf(page, "Tanim")).toBe("+৳36");
 
   // Delete the ৳1,000 rice and undo it.
   await page.getByRole("link", { name: "History" }).click();
@@ -99,7 +101,7 @@ test("a room of four: add, balance, settle, delete and undo", async ({ page }) =
   await expect(page.getByRole("list", { name: "Change log" })).toContainText("Rafi deleted: Rice");
 
   await page.getByRole("link", { name: "Balances" }).click();
-  expect(await balanceOf(page, "Rafi")).toBe("+৳600");
+  await expect.poll(() => balanceOf(page, "Rafi")).toBe("+৳600");
 });
 
 test("keyboard only: create a room and add an expense", async ({ page }) => {
@@ -110,7 +112,12 @@ test("keyboard only: create a room and add an expense", async ({ page }) => {
   const focusRing = () =>
     page.evaluate(() => getComputedStyle(document.activeElement as Element).boxShadow);
 
+  // Before pressing Tab on a new screen, wait until it has rendered and its heading holds focus;
+  // a Tab pressed earlier lands wherever the old screen left focus (seen as a flake on CI).
+  const onScreen = (name: string) => expect(page.getByRole("heading", { name })).toBeFocused();
+
   await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Start a room" })).toBeVisible();
   await tab(3); // brand, language, room name
   await page.keyboard.type("Keys");
   expect(await focusRing()).not.toBe("none");
@@ -119,23 +126,21 @@ test("keyboard only: create a room and add an expense", async ({ page }) => {
   await tab(2); // its remove button, person 2
   await page.keyboard.type("Bo");
   await page.keyboard.press("Enter"); // submit from a text field
-  await expect(
-    page.getByRole("heading", { name: "Share this link with your roommates" }),
-  ).toBeVisible();
-
-  await tab(3); // focus starts on the heading: link, Copy link, Open the room
+  await onScreen("Share this link with your roommates");
+  await tab(3); // from the heading: link, Copy link, Open the room
   await expect(page.getByRole("link", { name: "Open the room" })).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("heading", { name: "Who are you on this phone?" })).toBeVisible();
-
-  await tab(1); // heading, then Ana
+  await onScreen("Who are you on this phone?");
+  await tab(1); // from the heading: Ana
   await expect(page.getByRole("button", { name: "Ana" })).toBeFocused();
   await page.keyboard.press("Enter");
 
-  await tab(1); // heading, then "Add the first one"
+  await onScreen("Who owes what");
+  await tab(1); // from the heading: "Add the first one"
   await expect(page.getByRole("link", { name: "Add the first one" })).toBeFocused();
   await page.keyboard.press("Enter");
-  await tab(1); // heading, then amount
+  await onScreen("Add an expense");
+  await tab(1); // from the heading: amount
   await expect(page.getByLabel("Amount (৳)")).toBeFocused();
   await page.keyboard.type("80");
   await page.keyboard.press("Enter");
