@@ -1,5 +1,7 @@
 # Room Split
 
+[![CI](https://github.com/mahadi2002/room-split/actions/workflows/ci.yml/badge.svg)](https://github.com/mahadi2002/room-split/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
 Split shared costs with your roommates and see who owes whom. A small phone web app in English and Bangla, built on Cloudflare Pages and D1.
 
 ![Balances on a 360 px phone screen](docs/screenshots/balances-360.png)
