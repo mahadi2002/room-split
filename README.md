@@ -1,5 +1,8 @@
 # Room Split
 
+
+<img src="https://raw.githubusercontent.com/mahadi2002/mahadi2002/main/assets/diagrams/room-split.svg" width="100%" alt="room-split: add an expense → auto-split roommates → who owes what → settle up"/>
+
 [![CI](https://github.com/mahadi2002/room-split/actions/workflows/ci.yml/badge.svg)](https://github.com/mahadi2002/room-split/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 Split shared costs with your roommates and see who owes whom. A small phone web app in English and Bangla, built on Cloudflare Pages and D1.
